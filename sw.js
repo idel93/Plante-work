@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plant-schedule-v1';
+const CACHE_NAME = 'plant-schedule-v2';
 const ASSETS = [
   './',
   './index.html',
