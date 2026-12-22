@@ -383,8 +383,9 @@
       <div id="fixed-monthly-panel" class="hidden info-dark">
         <h4>مواعيد الأعمال الشهرية الثابتة</h4>
         <ul>
-          <li><strong>• يوم 1:</strong> الكبريت المصهور + ساعات المواتير + TBC + عينة شاملة + قياس الانبعاثات (Testo) + Cooling Tower (8514)</li>
-          <li><strong>• يوم 8, 16, 24:</strong> كيماويات Cooling Tower الأسبوعية (73500 / 7330 / 77352)</li>
+          <li><strong>• يوم 1:</strong> ساعات عمل المعدات + TBC + عينة شاملة + قياس الانبعاثات (Testo) + Cooling Tower (8514)</li>
+          <li><strong>• يوم 8, 24:</strong> كيماويات Cooling Tower الأسبوعية (7330 أو 73500)</li>
+          <li><strong>• يوم 16:</strong> كيماويات Cooling Tower الأسبوعية (8514)</li>
           <li><strong>• يوم 10, 20:</strong> عينة مياه التبريد (TBC) + عينة شاملة من المصنع</li>
         </ul>
       </div>
@@ -431,7 +432,10 @@
         dayName: 'السبت',
         tasks: [
           { id: 'sat-1', title: 'عينة SHS لقياس السيليكا والحديد', tag: 'تحاليل وعينات' },
-          { id: 'sat-2', title: 'سحب عينة من Heros Steam Drum لقياس PH, Cond', tag: 'تحاليل وعينات' }
+          { id: 'sat-2', title: 'سحب عينة من Heros Steam Drum لقياس PH, Cond', tag: 'تحاليل وعينات' },
+          { id: 'sat-3', title: 'قياس مستوى الكيك داخل خزان الصهر', tag: 'قياسات' },
+          { id: 'sat-4', title: 'عينة من الكبريت المصهور في المصنع', tag: 'تحاليل وعينات' },
+          { id: 'sat-5', title: 'إحضار شركة الرؤية لصيانة سيور الصهر', tag: 'صيانة وتشغيل' }
         ]
       },
       {
@@ -481,9 +485,9 @@
 
     const DAILY_CHEMICALS = [
       {
-        id: 'ct-daily-sap2',
-        title: 'كيماويات Cooling Tower اليومية — SAP 2',
-        tag: 'ثابت يومياً (SAP 2)',
+        id: 'ct-daily',
+        title: 'كيماويات Cooling Tower اليومية',
+        tag: 'ثابت يومياً',
         subRows: [
           { name: '8506', dose: '3.5 لتر (نهاري)' },
           { name: '3434 أو ST-40', dose: '100 لتر (50/50) أو 80 لتر (40/40)' },
@@ -499,10 +503,9 @@
         days: [1],
         label: 'يوم 1 كل شهر',
         tasks: [
-          { id: 'm1-1', title: 'عينة من الكبريت المصهور في المصنع', tag: 'عينات شهرية' },
-          { id: 'm1-2', title: 'تسجيل عدد ساعات عمل المواتير', tag: 'تسجيل قراءات' },
+          { id: 'm1-2', title: 'تسجيل ساعات عمل المعدات', tag: 'تسجيل قراءات' },
           { id: 'm15-1', title: 'قياس نسبة الانبعاثات باستخدام جهاز الـ Testo', tag: 'قياسات بيئية' },
-          { id: 'ct-w1', title: 'كيماويات Cooling Tower (الأسبوع الأول — SAP 2): مادة 8514 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
+          { id: 'ct-w1', title: 'كيماويات Cooling Tower (الأسبوع الأول): مادة 8514 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
         ]
       },
       {
@@ -510,7 +513,7 @@
         days: [8],
         label: 'يوم 8 كل شهر',
         tasks: [
-          { id: 'ct-w2', title: 'كيماويات Cooling Tower (الأسبوع الثاني — SAP 2): مادة 73500 أو 7330 أو 77352 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
+          { id: 'ct-w2', title: 'كيماويات Cooling Tower (الأسبوع الثاني): مادة 7330 أو 73500 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
         ]
       },
       {
@@ -518,7 +521,7 @@
         days: [16],
         label: 'يوم 16 كل شهر',
         tasks: [
-          { id: 'ct-w3', title: 'كيماويات Cooling Tower (الأسبوع الثالث — SAP 2): مادة 7330 أو 73500 أو 77352 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
+          { id: 'ct-w3', title: 'كيماويات Cooling Tower (الأسبوع الثالث): مادة 8514 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
         ]
       },
       {
@@ -526,7 +529,7 @@
         days: [24],
         label: 'يوم 24 كل شهر',
         tasks: [
-          { id: 'ct-w4', title: 'كيماويات Cooling Tower (الأسبوع الرابع — SAP 2): مادة 77352 أو 73500 أو 7330 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
+          { id: 'ct-w4', title: 'كيماويات Cooling Tower (الأسبوع الرابع): مادة 7330 أو 73500 بمقدار 300 L (50 L يومياً: 25 L نهاري / 25 L ليلي)', tag: 'كيماويات برج التبريد' }
         ]
       },
       {
@@ -681,7 +684,7 @@
       const groups = [];
       if (state.scheduleFilter === 'all' || state.scheduleFilter === 'weekly') {
         WEEKLY_SCHEDULE.forEach(w => groups.push({ title: `يوم ${w.dayName} (أسبوعي)`, type: 'weekly', tasks: w.tasks }));
-        groups.push({ title: 'الكيماويات اليومية الثابتة — Cooling Tower (SAP 2)', type: 'daily_chem', tasks: DAILY_CHEMICALS });
+        groups.push({ title: 'الكيماويات اليومية الثابتة — Cooling Tower', type: 'daily_chem', tasks: DAILY_CHEMICALS });
       }
       if (state.scheduleFilter === 'all' || state.scheduleFilter === 'monthly') {
         MONTHLY_SCHEDULE.forEach(m => groups.push({ title: `${m.label} (شهري)`, type: 'monthly', tasks: m.tasks }));
