@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">أعمال المصنع</string>
+    <string name="status_online">متصل — تحديث تلقائي مفعّل</string>
+    <string name="status_offline">وضع أوف لاين — يعمل بالنسخة المحفوظة</string>
+    <string name="status_checking">جاري التحقق من التحديثات...</string>
+    <string name="status_updated">تم تحديث التطبيق إلى آخر إصدار</string>
+    <string name="toast_updated">تم تحديث التطبيق تلقائياً إلى آخر إصدار</string>
+    <string name="toast_up_to_date">التطبيق محدّث على آخر إصدار</string>
+    <string name="toast_offline">أنت غير متصل — التطبيق يعمل بالنسخة المحفوظة</string>
+    <string name="btn_refresh_desc">تحديث يدوي</string>
+</resources>
