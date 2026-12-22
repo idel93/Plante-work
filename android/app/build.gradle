@@ -23,7 +23,7 @@ android {
         buildConfigField "String", "APP_BASE_HOST", "\"plante-work.anopes007.workers.dev\""
         buildConfigField "String", "APP_BASE_PATH", "\"/\""
 
-        setProperty("archivesBaseName", "PlanteWork-v${versionName}")
+        setProperty("archivesBaseName", "Daily-Work-v${versionName}")
     }
 
     buildFeatures {

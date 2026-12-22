@@ -1,6 +1,6 @@
 {
-  "name": "الأعمال الدورية للمصنع",
-  "short_name": "أعمال المصنع",
+  "name": "Daily Work",
+  "short_name": "Daily Work",
   "description": "جدول الأعمال الدورية اليومية والأسبوعية والشهرية للمصنع",
   "start_url": "./",
   "scope": "./",
