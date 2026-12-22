@@ -16,10 +16,18 @@ android {
         applicationId "com.idel93.plantework"
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName "1.0.0"
+        versionCode 2
+        versionName "1.1.0"
+
+        // Update these two values when switching to Cloudflare Pages (e.g. "plante-work.pages.dev" and "/")
+        buildConfigField "String", "APP_BASE_HOST", "\"idel93.github.io\""
+        buildConfigField "String", "APP_BASE_PATH", "\"/Plante-work/\""
 
         setProperty("archivesBaseName", "PlanteWork-v${versionName}")
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     signingConfigs {
@@ -60,7 +68,7 @@ android {
 
 tasks.register('syncWebAssets', Copy) {
     from(rootProject.file('..')) {
-        include 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'
+        include 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'version.json'
     }
     into file('src/main/assets/www')
 }

@@ -32,10 +32,20 @@ import java.util.regex.Pattern;
  */
 public class WebCacheManager {
 
-    public static final String BASE_HOST = "idel93.github.io";
-    public static final String BASE_PATH = "/Plante-work/";
+    public static final String BASE_HOST = BuildConfig.APP_BASE_HOST;
+    public static final String BASE_PATH = normalizeBasePath(BuildConfig.APP_BASE_PATH);
     public static final String BASE_URL = "https://" + BASE_HOST + BASE_PATH;
     public static final String ENTRY_URL = BASE_URL + "index.html";
+
+    private static String normalizeBasePath(String path) {
+        if (path == null || path.trim().isEmpty()) {
+            return "/";
+        }
+        String p = path.trim();
+        if (!p.startsWith("/")) p = "/" + p;
+        if (!p.endsWith("/")) p = p + "/";
+        return p;
+    }
 
     private static final String PREFS_NAME = "plante_work_cache_prefs";
     private static final String KEY_INDEX_HASH = "index_sha256";
@@ -104,7 +114,7 @@ public class WebCacheManager {
         }
     }
 
-    private long getAppVersionCode() {
+    public long getAppVersionCode() {
         try {
             PackageInfo info = appContext.getPackageManager()
                     .getPackageInfo(appContext.getPackageName(), 0);
@@ -123,13 +133,16 @@ public class WebCacheManager {
     }
 
     /**
-     * Normalizes a request path under /Plante-work/ into a safe relative path,
+     * Normalizes a request path under BASE_PATH into a safe relative path,
      * returning null if it escapes the app directory.
      */
     public String toSafeRelativePath(String path) {
         if (path == null) return null;
+        String baseNoSlash = BASE_PATH.length() > 1
+                ? BASE_PATH.substring(0, BASE_PATH.length() - 1)
+                : BASE_PATH;
         if (!path.startsWith(BASE_PATH)) {
-            if (path.equals("/Plante-work")) {
+            if (path.equals(baseNoSlash)) {
                 return "index.html";
             }
             return null;

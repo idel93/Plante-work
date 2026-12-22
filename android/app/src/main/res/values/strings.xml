@@ -9,4 +9,17 @@
     <string name="toast_up_to_date">التطبيق محدّث على آخر إصدار</string>
     <string name="toast_offline">أنت غير متصل — التطبيق يعمل بالنسخة المحفوظة</string>
     <string name="btn_refresh_desc">تحديث يدوي</string>
+
+    <string name="update_dialog_title">يتوفر إصدار جديد (%1$s)</string>
+    <string name="update_dialog_note_footer">\n\nسيتم التحديث مباشرة فوق النسخة الحالية بدون حذف التطبيق أو بياناتك.</string>
+    <string name="update_dialog_install">تحميل وتثبيت الآن</string>
+    <string name="update_dialog_browser">فتح رابط التحميل</string>
+    <string name="update_dialog_later">لاحقاً</string>
+    <string name="update_downloading_title">جاري تحميل الإصدار الجديد…</string>
+    <string name="update_downloading_progress">%1$d%%</string>
+    <string name="update_download_failed">تعذّر تحميل التحديث داخل التطبيق. هل تريد فتح الرابط المباشر في المتصفح؟</string>
+    <string name="update_permission_title">السماح بتثبيت التحديثات</string>
+    <string name="update_permission_msg">لتثبيت التحديث مباشرة بدون حذف التطبيق، اسمح لبرنامج أعمال المصنع بتثبيت التحديثات من الإعدادات ثم عد للتطبيق.</string>
+    <string name="update_permission_open">فتح الإعدادات</string>
+    <string name="update_cancel">إلغاء</string>
 </resources>

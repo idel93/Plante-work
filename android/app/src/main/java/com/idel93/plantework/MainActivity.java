@@ -61,7 +61,9 @@ public class MainActivity extends AppCompatActivity {
 
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private final ExecutorService updateExecutor = Executors.newSingleThreadExecutor();
+    private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean updateInProgress = new AtomicBoolean(false);
+    private long lastPromptedVersionCode = -1L;
     private boolean isDestroyedSafe = false;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -124,6 +126,7 @@ public class MainActivity extends AppCompatActivity {
         isDestroyedSafe = true;
         unregisterNetworkCallback();
         updateExecutor.shutdownNow();
+        downloadExecutor.shutdownNow();
         if (webView != null) {
             webView.destroy();
         }
@@ -196,6 +199,8 @@ public class MainActivity extends AppCompatActivity {
         showCheckingStatus();
         updateExecutor.execute(() -> {
             WebCacheManager.UpdateStatus status = cacheManager.checkForUpdates(manual);
+            AppUpdateChecker.ReleaseInfo availableRelease =
+                    AppUpdateChecker.fetchAvailableRelease(cacheManager.getAppVersionCode());
             updateInProgress.set(false);
             mainHandler.post(() -> {
                 if (isDestroyedSafe || isFinishing()) {
@@ -223,7 +228,7 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case UP_TO_DATE:
                         showOnlineStatus();
-                        if (manual) {
+                        if (manual && availableRelease == null) {
                             Toast.makeText(
                                     MainActivity.this,
                                     R.string.toast_up_to_date,
@@ -233,7 +238,7 @@ public class MainActivity extends AppCompatActivity {
                         break;
                     case OFFLINE_OR_ERROR:
                         showOfflineStatus();
-                        if (manual) {
+                        if (manual && availableRelease == null) {
                             Toast.makeText(
                                     MainActivity.this,
                                     R.string.toast_offline,
@@ -241,6 +246,17 @@ public class MainActivity extends AppCompatActivity {
                             ).show();
                         }
                         break;
+                }
+
+                if (availableRelease != null
+                        && (manual || availableRelease.forceUpdate || availableRelease.versionCode != lastPromptedVersionCode)) {
+                    lastPromptedVersionCode = availableRelease.versionCode;
+                    AppUpdateChecker.showUpdateDialog(
+                            MainActivity.this,
+                            availableRelease,
+                            downloadExecutor,
+                            mainHandler
+                    );
                 }
             });
         });
@@ -371,8 +387,7 @@ public class MainActivity extends AppCompatActivity {
 
             boolean isInternalAppUrl = ("https".equalsIgnoreCase(scheme))
                     && WebCacheManager.BASE_HOST.equalsIgnoreCase(host)
-                    && path != null
-                    && path.startsWith("/Plante-work");
+                    && cacheManager.toSafeRelativePath(path) != null;
 
             if (isInternalAppUrl) {
                 return false;
