@@ -1,7 +1,7 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.2.0",
   "apkUrl": "",
   "forceUpdate": false,
-  "notes": "إضافة نظام التحديث المباشر لإصدارات الـ APK الجديدة وتجهيز الربط مع Cloudflare Pages."
+  "notes": "ربط التطبيق مباشرة برابط Cloudflare Workers مع استمرار العمل أون لاين وأوف لاين وحماية ملفات السورس."
 }

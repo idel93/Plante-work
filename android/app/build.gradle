@@ -16,12 +16,12 @@ android {
         applicationId "com.idel93.plantework"
         minSdk 24
         targetSdk 35
-        versionCode 2
-        versionName "1.1.0"
+        versionCode 3
+        versionName "1.2.0"
 
-        // Update these two values when switching to Cloudflare Pages (e.g. "plante-work.pages.dev" and "/")
-        buildConfigField "String", "APP_BASE_HOST", "\"idel93.github.io\""
-        buildConfigField "String", "APP_BASE_PATH", "\"/Plante-work/\""
+        // Live Cloudflare Workers Static Assets endpoint
+        buildConfigField "String", "APP_BASE_HOST", "\"plante-work.anopes007.workers.dev\""
+        buildConfigField "String", "APP_BASE_PATH", "\"/\""
 
         setProperty("archivesBaseName", "PlanteWork-v${versionName}")
     }

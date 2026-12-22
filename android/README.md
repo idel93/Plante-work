@@ -10,17 +10,15 @@
 - رقم `versionCode` أعلى من الإصدار السابق
 - **نفس مفتاح التوقيع (`plante-work-release.jks`)** — احفظ نسخة احتياطية آمنة منه دائماً.
 
-## ربط Cloudflare Pages مع إخفاء السورس على GitHub (Private)
-1. ارفع المشروع على GitHub واجعل المستودع **Private**.
-2. في Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git** واختر مستودع `idel93/Plante-work`.
-3. استخدم الإعدادات التالية **لحماية كود الأندرويد من الظهور على الموقع العام**:
-   - **Framework preset**: `None`
-   - **Build command**:
-     ```bash
-     mkdir -p dist && cp index.html manifest.json sw.js icon-192.png icon-512.png version.json dist/
-     ```
-   - **Build output directory**: `dist`
-4. بعد النشر، غيّر القيمتين `APP_BASE_HOST` و `APP_BASE_PATH` في `android/app/build.gradle` إلى رابط Cloudflare Pages الجديد (مثلاً `"plante-work.pages.dev"` و `"/"`) ثم أعد بناء الـ APK.
+## ربط Cloudflare Workers مع إخفاء السورس على GitHub (Private)
+الرابط المباشر المفعّل حالياً في التطبيق هو:
+`https://plante-work.anopes007.workers.dev/`
+
+تمت إضافة ملف `.assetsignore` في جذر المستودع لمنع نشر مجلد `android/` وملفات السورس والإعدادات على الرابط العام لـ Cloudflare Workers.
+
+يمكنك الآن تحويل مستودع `idel93/Plante-work` على GitHub إلى **Private** بأمان من:
+**Settings → Danger Zone → Change visibility → Make private**
+وستظل تحديثات التطبيق تعمل تلقائياً من Cloudflare Workers دون أي تأثر.
 
 ## إطلاق إصدار APK جديد للمستخدمين
 1. ارفع `versionCode` و `versionName` في `android/app/build.gradle`.

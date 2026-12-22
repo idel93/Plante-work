@@ -35,7 +35,7 @@ public class WebCacheManager {
     public static final String BASE_HOST = BuildConfig.APP_BASE_HOST;
     public static final String BASE_PATH = normalizeBasePath(BuildConfig.APP_BASE_PATH);
     public static final String BASE_URL = "https://" + BASE_HOST + BASE_PATH;
-    public static final String ENTRY_URL = BASE_URL + "index.html";
+    public static final String ENTRY_URL = BASE_URL;
 
     private static String normalizeBasePath(String path) {
         if (path == null || path.trim().isEmpty()) {
@@ -343,42 +343,59 @@ public class WebCacheManager {
     }
 
     private DownloadResult downloadBytes(String urlString, String ifNoneMatch, int maxBytes) throws IOException {
-        HttpURLConnection conn = null;
-        try {
-            URL url = new URL(urlString);
-            conn = (HttpURLConnection) url.openConnection();
-            conn.setRequestMethod("GET");
-            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
-            conn.setReadTimeout(READ_TIMEOUT_MS);
-            conn.setUseCaches(false);
-            conn.setInstanceFollowRedirects(true);
-            conn.setRequestProperty("Cache-Control", "no-cache, no-store, must-revalidate");
-            conn.setRequestProperty("Pragma", "no-cache");
-            conn.setRequestProperty("User-Agent", "PlanteWorkAndroid/1.0");
-            if (ifNoneMatch != null && !ifNoneMatch.isEmpty()) {
-                conn.setRequestProperty("If-None-Match", ifNoneMatch);
-            }
+        String currentUrl = urlString;
+        for (int redirects = 0; redirects < 5; redirects++) {
+            HttpURLConnection conn = null;
+            try {
+                URL url = new URL(currentUrl);
+                conn = (HttpURLConnection) url.openConnection();
+                conn.setRequestMethod("GET");
+                conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+                conn.setReadTimeout(READ_TIMEOUT_MS);
+                conn.setUseCaches(false);
+                conn.setInstanceFollowRedirects(true);
+                conn.setRequestProperty("Cache-Control", "no-cache, no-store, must-revalidate");
+                conn.setRequestProperty("Pragma", "no-cache");
+                conn.setRequestProperty("User-Agent", "PlanteWorkAndroid/1.2");
+                if (ifNoneMatch != null && !ifNoneMatch.isEmpty()) {
+                    conn.setRequestProperty("If-None-Match", ifNoneMatch);
+                }
 
-            int code = conn.getResponseCode();
-            String contentType = conn.getContentType();
-            String etag = conn.getHeaderField("ETag");
+                int code = conn.getResponseCode();
+                if (code == HttpURLConnection.HTTP_MOVED_PERM
+                        || code == HttpURLConnection.HTTP_MOVED_TEMP
+                        || code == HttpURLConnection.HTTP_SEE_OTHER
+                        || code == 307
+                        || code == 308) {
+                    String location = conn.getHeaderField("Location");
+                    if (location == null || location.isEmpty()) {
+                        return new DownloadResult(code, null, null, null);
+                    }
+                    currentUrl = new URL(url, location).toString();
+                    continue;
+                }
 
-            if (code == HttpURLConnection.HTTP_NOT_MODIFIED) {
-                return new DownloadResult(code, contentType, etag, null);
-            }
-            if (code != HttpURLConnection.HTTP_OK) {
-                return new DownloadResult(code, contentType, etag, null);
-            }
+                String contentType = conn.getContentType();
+                String etag = conn.getHeaderField("ETag");
 
-            try (InputStream is = conn.getInputStream()) {
-                byte[] data = readAllBytes(is, maxBytes);
-                return new DownloadResult(code, contentType, etag, data);
-            }
-        } finally {
-            if (conn != null) {
-                conn.disconnect();
+                if (code == HttpURLConnection.HTTP_NOT_MODIFIED) {
+                    return new DownloadResult(code, contentType, etag, null);
+                }
+                if (code != HttpURLConnection.HTTP_OK) {
+                    return new DownloadResult(code, contentType, etag, null);
+                }
+
+                try (InputStream is = conn.getInputStream()) {
+                    byte[] data = readAllBytes(is, maxBytes);
+                    return new DownloadResult(code, contentType, etag, data);
+                }
+            } finally {
+                if (conn != null) {
+                    conn.disconnect();
+                }
             }
         }
+        throw new IOException("Too many redirects");
     }
 
     private void writeAtomically(String relativePath, byte[] data) throws IOException {

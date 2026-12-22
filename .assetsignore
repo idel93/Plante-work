@@ -1,0 +1,18 @@
+# Hide source code and repository metadata from Cloudflare Workers Static Assets
+android/
+android/**
+.github/
+.github/**
+.git/
+.git/**
+.gitignore
+.assetsignore
+*.md
+*.apk
+*.aab
+*.jks
+*.keystore
+*.properties
+wrangler.toml
+wrangler.json
+wrangler.jsonc
