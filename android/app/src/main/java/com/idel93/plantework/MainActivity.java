@@ -20,8 +20,6 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.ImageButton;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -52,8 +50,6 @@ public class MainActivity extends AppCompatActivity {
 
     private WebView webView;
     private SwipeRefreshLayout swipeRefresh;
-    private View statusDot;
-    private TextView statusText;
 
     private WebCacheManager cacheManager;
     private ConnectivityManager connectivityManager;
@@ -64,6 +60,7 @@ public class MainActivity extends AppCompatActivity {
     private final ExecutorService downloadExecutor = Executors.newSingleThreadExecutor();
     private final AtomicBoolean updateInProgress = new AtomicBoolean(false);
     private long lastPromptedVersionCode = -1L;
+    private String connectionState = "checking";
     private boolean isDestroyedSafe = false;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -84,15 +81,10 @@ public class MainActivity extends AppCompatActivity {
 
         swipeRefresh = findViewById(R.id.swipe_refresh);
         webView = findViewById(R.id.webview);
-        statusDot = findViewById(R.id.status_dot);
-        statusText = findViewById(R.id.status_text);
-        ImageButton btnRefresh = findViewById(R.id.btn_refresh);
 
         configureSwipeRefresh();
         configureWebView();
         configureBackNavigation();
-
-        btnRefresh.setOnClickListener(v -> triggerUpdateCheck(true));
 
         // Load immediately from cached/bundled local copy under the unified HTTPS origin
         webView.loadUrl(WebCacheManager.ENTRY_URL);
@@ -312,27 +304,41 @@ public class MainActivity extends AppCompatActivity {
         return caps != null && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET);
     }
 
+    private void setConnectionStatus(String state) {
+        connectionState = state;
+        if (webView == null || isDestroyedSafe) {
+            return;
+        }
+        webView.evaluateJavascript(
+                "if (window.setNativeConnectionStatus) { window.setNativeConnectionStatus('"
+                        + state + "'); }",
+                null
+        );
+    }
+
     private void showOnlineStatus() {
-        statusDot.setBackgroundResource(R.drawable.dot_online);
-        statusText.setText(R.string.status_online);
+        setConnectionStatus("online");
     }
 
     private void showOfflineStatus() {
-        statusDot.setBackgroundResource(R.drawable.dot_offline);
-        statusText.setText(R.string.status_offline);
+        setConnectionStatus("offline");
     }
 
     private void showCheckingStatus() {
-        statusDot.setBackgroundResource(R.drawable.dot_syncing);
-        statusText.setText(R.string.status_checking);
+        setConnectionStatus("checking");
     }
 
     private void showUpdatedStatus() {
-        statusDot.setBackgroundResource(R.drawable.dot_online);
-        statusText.setText(R.string.status_updated);
+        setConnectionStatus("online");
     }
 
     private class HybridWebViewClient extends WebViewClient {
+
+        @Override
+        public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            setConnectionStatus(connectionState);
+        }
 
         @Nullable
         @Override
