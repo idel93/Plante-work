@@ -294,6 +294,122 @@
       border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; margin-bottom: 12px; cursor: pointer;
     }
     .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    /* Equations Page */
+    .eq-subnav {
+      background: #0f172a; border-radius: 14px; padding: 6px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+      direction: ltr; box-shadow: 0 2px 8px rgba(15,23,42,0.12);
+    }
+    .eq-cat-btn {
+      padding: 10px 6px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      color: #cbd5e1; text-align: center; transition: all 0.2s;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    @media (min-width: 640px) { .eq-cat-btn { font-size: 15px; padding: 11px 14px; } }
+    .eq-cat-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .eq-cat-btn.active { background: #f59e0b; color: #020617; }
+
+    .eq-shell { overflow: hidden; }
+    .eq-page-header {
+      background: #f8fafc; border-bottom: 1px solid #e2e8f0; padding: 14px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; direction: ltr;
+    }
+    .eq-page-title { font-size: 18px; font-weight: 800; color: #0f172a; }
+    .eq-section-pill {
+      font-size: 12px; font-weight: 700; color: #0f766e; background: #f0fdfa;
+      border: 1px solid #99f6e4; padding: 3px 10px; border-radius: 999px;
+    }
+
+    .eq-split {
+      display: grid; grid-template-columns: 98px minmax(0, 1fr);
+      min-height: 300px; direction: ltr;
+    }
+    @media (min-width: 640px) { .eq-split { grid-template-columns: 195px minmax(0, 1fr); min-height: 360px; } }
+
+    .eq-sidebar {
+      background: #f8fafc; border-right: 1px solid #e2e8f0;
+      padding: 10px 6px; display: flex; flex-direction: column; gap: 6px;
+    }
+    @media (min-width: 640px) { .eq-sidebar { padding: 14px 10px; gap: 8px; } }
+
+    .eq-sec-btn {
+      width: 100%; text-align: left; padding: 9px 8px; border-radius: 9px;
+      font-size: 11.5px; font-weight: 700; color: #334155;
+      border: 1px solid transparent; transition: all 0.2s; line-height: 1.3;
+    }
+    @media (min-width: 640px) { .eq-sec-btn { padding: 11px 12px; font-size: 13.5px; } }
+    .eq-sec-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .eq-sec-btn.active {
+      background: #0f172a; color: #fbbf24; border-color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.18);
+    }
+
+    .eq-main { padding: 10px 8px; background: #fff; direction: ltr; }
+    @media (min-width: 640px) { .eq-main { padding: 18px; } }
+
+    .eq-grid {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch;
+    }
+    @media (min-width: 640px) { .eq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+
+    .eq-card {
+      flex: 1 1 calc(33.333% - 6px); min-width: fit-content; max-width: 100%;
+      min-height: 64px; padding: 10px 12px;
+      border-radius: 10px; border: 1.5px solid #e2e8f0; background: #f8fafc;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 4px; transition: all 0.2s;
+    }
+    @media (min-width: 640px) { .eq-card { width: 100%; min-width: 0; min-height: 84px; padding: 12px 14px; border-radius: 12px; } }
+    .eq-card:hover { border-color: #f59e0b; background: #fffbeb; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(245,158,11,0.15); }
+    .eq-card-title {
+      font-size: 12px; font-weight: 800; color: #0f172a; line-height: 1.3;
+      overflow-wrap: normal; word-break: normal; hyphens: none; white-space: normal;
+    }
+    @media (min-width: 640px) { .eq-card-title { font-size: 13.5px; white-space: normal; } }
+    .eq-card-sub { font-size: 10px; font-weight: 600; color: #64748b; direction: ltr; }
+
+    .eq-empty {
+      grid-column: 1 / -1; text-align: center; padding: 38px 14px;
+      border-radius: 12px; border: 1.5px dashed #cbd5e1; background: #f8fafc; color: #475569;
+    }
+    .eq-empty-title { font-size: 14px; font-weight: 700; color: #1e293b; margin-bottom: 4px; }
+    .eq-empty-sub { font-size: 12px; color: #64748b; }
+
+    /* Equation Detail / Calculator Modal */
+    #eq-modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 55;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .eq-modal-box {
+      background: #fff; border-radius: 16px; max-width: 520px; width: 100%;
+      max-height: 90vh; overflow-y: auto; padding: 20px; direction: ltr; text-align: left;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+    }
+    .eq-formula-box {
+      direction: ltr; text-align: center; background: #0f172a; color: #fde047;
+      padding: 14px 16px; border-radius: 12px; font-size: 16px; font-weight: 700;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; margin-bottom: 14px;
+      overflow-x: auto;
+    }
+    .eq-symbols { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .eq-symbols li {
+      font-size: 13px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; padding: 6px 10px; display: flex; gap: 8px; align-items: baseline;
+    }
+    .eq-sym-code { font-weight: 800; color: #0f766e; direction: ltr; font-family: ui-monospace, monospace; flex-shrink: 0; }
+    .eq-input-group { margin-bottom: 10px; }
+    .eq-input-group label { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 4px; }
+    .eq-input-group input {
+      width: 100%; padding: 8px 12px; border-radius: 9px; border: 1px solid #cbd5e1;
+      font-size: 14px; direction: ltr; background: #f8fafc;
+    }
+    .eq-result-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      font-weight: 800; font-size: 15px; text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -320,7 +436,7 @@
         <div class="nav-tabs">
           <button data-tab="daily" class="tab-btn active">التقرير اليومي</button>
           <button data-tab="schedule" class="tab-btn">الجدول الكامل</button>
-          <button data-tab="calendar" class="tab-btn">التقويم الشهري</button>
+          <button data-tab="equations" class="tab-btn">معادلات</button>
         </div>
       </div>
     </div>
@@ -395,24 +511,26 @@
       <div id="full-schedule-container" class="schedule-grid"></div>
     </section>
 
-    <!-- TAB 3: MONTHLY CALENDAR -->
-    <section id="tab-calendar" class="hidden space-y">
-      <div class="card cal-wrap">
-        <div class="cal-header">
-          <h2 id="calendar-month-title" style="font-size:18px;font-weight:800;">ديسمبر 2026</h2>
-          <div class="cal-nav">
-            <button id="cal-prev" class="cal-btn">السابق</button>
-            <button id="cal-today" class="btn-light">الشهر الحالي</button>
-            <button id="cal-next" class="cal-btn">التالي</button>
+    <!-- TAB 3: EQUATIONS -->
+    <section id="tab-equations" class="hidden space-y">
+      <div class="eq-subnav">
+        <button data-eq-cat="Melting" class="eq-cat-btn active">Melting</button>
+        <button data-eq-cat="Gas" class="eq-cat-btn">Gas</button>
+        <button data-eq-cat="Acid" class="eq-cat-btn">Acid</button>
+        <button data-eq-cat="Water" class="eq-cat-btn">Water</button>
+      </div>
+
+      <div class="card eq-shell">
+        <div class="eq-page-header">
+          <h2 id="eq-page-title" class="eq-page-title">Melting</h2>
+          <span id="eq-active-section-badge" class="eq-section-pill">Melting tank</span>
+        </div>
+
+        <div class="eq-split">
+          <aside id="eq-sidebar" class="eq-sidebar"></aside>
+          <div class="eq-main">
+            <div id="eq-grid" class="eq-grid"></div>
           </div>
-        </div>
-        <div class="cal-weekdays">
-          <div>السبت</div><div>الأحد</div><div>الاثنين</div><div>الثلاثاء</div><div>الأربعاء</div><div>الخميس</div><div>الجمعة</div>
-        </div>
-        <div id="calendar-grid" class="cal-grid"></div>
-        <div class="cal-legend">
-          <span><span class="cal-badge tag-weekly">أ: عدد</span> مهام أسبوعية</span>
-          <span><span class="cal-badge tag-monthly">ش: عدد</span> مهام شهرية</span>
         </div>
       </div>
     </section>
@@ -424,6 +542,33 @@
   </footer>
 
 
+
+  <div id="eq-modal" class="hidden">
+    <div class="eq-modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="eq-modal-title" style="font-size:17px;font-weight:800;color:#0f172a;"></h3>
+          <div id="eq-modal-path" style="font-size:11.5px;color:#64748b;direction:ltr;text-align:left;"></div>
+        </div>
+        <button id="eq-modal-close" style="font-size:18px;font-weight:700;color:#64748b;padding:4px 8px;">✕</button>
+      </div>
+
+      <div id="eq-modal-formula" class="eq-formula-box"></div>
+
+      <h4 style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">Symbols &amp; Definitions:</h4>
+      <ul id="eq-modal-symbols" class="eq-symbols"></ul>
+
+      <h4 style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">Calculator:</h4>
+      <form id="eq-calc-form">
+        <div id="eq-modal-inputs"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button type="submit" class="btn-amber" style="flex:1;justify-content:center;padding:10px;">Calculate</button>
+          <button type="button" id="eq-calc-reset" class="btn-light" style="padding:10px 14px;">Reset</button>
+        </div>
+      </form>
+      <div id="eq-modal-result" class="eq-result-box hidden"></div>
+    </div>
+  </div>
 
   <script>
     window.setNativeConnectionStatus = function (state) {
@@ -569,6 +714,9 @@
       calendarMonth: new Date().getMonth(),
       calendarYear: new Date().getFullYear(),
       activeTab: 'daily',
+      activeEqCat: 'Melting',
+      activeEqSection: 'Melting tank',
+      activeEquation: null,
       scheduleFilter: 'all',
       searchQuery: '',
       doneMap: {},
@@ -732,62 +880,178 @@
       }
     }
 
-    function renderCalendar() {
-      const y = state.calendarYear;
-      const m = state.calendarMonth;
-      document.getElementById('calendar-month-title').textContent = `${MONTHS_AR[m]} ${y}`;
-      const grid = document.getElementById('calendar-grid');
-      grid.innerHTML = '';
 
-      const firstDay = new Date(y, m, 1);
-      const startOffset = (firstDay.getDay() + 1) % 7;
-      const daysInMonth = new Date(y, m + 1, 0).getDate();
-      const todayKey = toDateKey(new Date());
-      const selectedKey = toDateKey(state.selectedDate);
+    const EQUATIONS_DATA = {
+      Melting: {
+        'Melting tank': [],
+        'Clean tank': []
+      },
+      Gas: {
+        'Furnace': [
+          {
+            id: 'gas-furnace-so2',
+            title: 'SO2 %',
+            titleHtml: 'SO<sub>2</sub> %',
+            formula: 'SO2% = (S * 21.87 * 100) / (32.06 * A)',
+            formulaHtml: 'SO<sub>2</sub>% = (S × 21.87 × 100) / (32.06 × A)',
+            symbols: [
+              { code: 'SO<sub>2</sub>%', desc: 'Sulfur dioxide percentage (%)' },
+              { code: 'S', desc: 'Sulfur flow' },
+              { code: 'A', desc: 'Air flow' }
+            ],
+            inputs: [
+              { key: 'S', label: 'S — Sulfur flow', placeholder: 'Enter sulfur flow' },
+              { key: 'A', label: 'A — Air flow', placeholder: 'Enter air flow' }
+            ],
+            compute: ({ S, A }) => {
+              if (!isFinite(S) || !isFinite(A) || A === 0) {
+                return 'Invalid input: Air flow (A) must be non-zero.';
+              }
+              const res = (S * 21.87 * 100) / (32.06 * A);
+              return `SO<sub>2</sub>% = ${res.toFixed(4)} %`;
+            }
+          }
+        ],
+        'Converter': [],
+        'Heat exchanger': [],
+        'Blowers': []
+      },
+      Acid: {
+        'Towers': [],
+        'Common Tank': [],
+        'Heros System': [],
+        'Storage': []
+      },
+      Water: {
+        'Deareator': [],
+        'Blow Down': [],
+        'Cooling Tower': [
+          {
+            id: 'water-ct-er',
+            title: 'Evaporation Rate',
+            formula: 'ER = 0.00085 * 1.8 * ΔT * M°',
+            formulaHtml: 'ER = 0.00085 × 1.8 × ΔT × M°<br><span style="font-size:13px;color:#cbd5e1;">ΔT = CWR − CWS</span>',
+            symbols: [
+              { code: 'ER', desc: 'Evaporation Rate (m³)' },
+              { code: 'ΔT', desc: 'Temperature difference (CWR − CWS)' },
+              { code: 'CWR', desc: 'Temperature Cooling water return' },
+              { code: 'CWS', desc: 'Temperature Cooling water supply' },
+              { code: 'M°', desc: 'Flow water (m³)' }
+            ],
+            inputs: [
+              { key: 'CWR', label: 'CWR — Temperature Cooling water return', placeholder: 'Enter CWR' },
+              { key: 'CWS', label: 'CWS — Temperature Cooling water supply', placeholder: 'Enter CWS' },
+              { key: 'M', label: 'M° — Flow water (m³)', placeholder: 'Enter water flow' }
+            ],
+            compute: ({ CWR, CWS, M }) => {
+              if (!isFinite(CWR) || !isFinite(CWS) || !isFinite(M)) {
+                return 'Please enter valid numeric values.';
+              }
+              const dT = CWR - CWS;
+              const er = 0.00085 * 1.8 * dT * M;
+              return `ΔT = ${dT.toFixed(2)} °C &nbsp;|&nbsp; ER = ${er.toFixed(4)} m³`;
+            }
+          }
+        ]
+      }
+    };
 
-      for (let i = 0; i < startOffset; i++) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-empty';
-        grid.appendChild(empty);
+    function renderEquations() {
+      const cat = state.activeEqCat;
+      const sections = Object.keys(EQUATIONS_DATA[cat] || {});
+      if (!sections.includes(state.activeEqSection)) {
+        state.activeEqSection = sections[0];
       }
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const cellDate = new Date(y, m, d);
-        const key = toDateKey(cellDate);
-        const tasks = getTasksForDate(cellDate);
-        const wCount = tasks.filter(t => t.type === 'weekly').length;
-        const mCount = tasks.filter(t => t.type === 'monthly').length;
+      document.querySelectorAll('.eq-cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-eq-cat') === cat);
+      });
 
+      document.getElementById('eq-page-title').textContent = cat;
+      document.getElementById('eq-active-section-badge').textContent = state.activeEqSection;
+
+      const sidebar = document.getElementById('eq-sidebar');
+      sidebar.innerHTML = '';
+      sections.forEach(secName => {
         const btn = document.createElement('button');
-        btn.className = `cal-cell ${key === selectedKey ? 'selected' : key === todayKey ? 'today' : ''}`;
-        btn.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-            <span class="ltr-num" style="font-size:12px;font-weight:700;">${d}</span>
-          </div>
-          <div class="cal-badges">
-            ${wCount > 0 ? `<span class="cal-badge tag-weekly"><span class="cal-label-full">أسبوعي: ${wCount}</span><span class="cal-label-short">أ:${wCount}</span></span>` : ''}
-            ${mCount > 0 ? `<span class="cal-badge tag-monthly"><span class="cal-label-full">شهري: ${mCount}</span><span class="cal-label-short">ش:${mCount}</span></span>` : ''}
+        btn.className = `eq-sec-btn ${secName === state.activeEqSection ? 'active' : ''}`;
+        btn.textContent = secName;
+        btn.addEventListener('click', () => {
+          state.activeEqSection = secName;
+          renderEquations();
+        });
+        sidebar.appendChild(btn);
+      });
+
+      const grid = document.getElementById('eq-grid');
+      grid.innerHTML = '';
+      const eqList = EQUATIONS_DATA[cat][state.activeEqSection] || [];
+
+      if (eqList.length === 0) {
+        grid.innerHTML = `
+          <div class="eq-empty">
+            <div class="eq-empty-title">No equations added in ${state.activeEqSection} yet</div>
+            <div class="eq-empty-sub">Send the equations and formulas to add them here (3 cards per row).</div>
           </div>
         `;
-        btn.addEventListener('click', () => {
-          state.selectedDate = cellDate;
-          switchTab('daily');
-          renderDaily();
-        });
-        grid.appendChild(btn);
+        return;
       }
+
+      eqList.forEach(eq => {
+        const card = document.createElement('button');
+        card.className = 'eq-card';
+        card.innerHTML = `
+          <div class="eq-card-title">${eq.titleHtml || eq.title}</div>
+        `;
+        card.addEventListener('click', () => openEquationModal(eq));
+        grid.appendChild(card);
+      });
+    }
+
+    function openEquationModal(eq) {
+      state.activeEquation = eq;
+      document.getElementById('eq-modal-title').innerHTML = eq.titleHtml || eq.title;
+      document.getElementById('eq-modal-path').textContent = `${state.activeEqCat} › ${state.activeEqSection}`;
+      document.getElementById('eq-modal-formula').innerHTML = eq.formulaHtml || eq.formula;
+
+      const symUl = document.getElementById('eq-modal-symbols');
+      symUl.innerHTML = (eq.symbols || []).map(sym => `
+        <li>
+          <span class="eq-sym-code">${sym.code}</span>
+          <span>${sym.desc}</span>
+        </li>
+      `).join('');
+
+      const inputsDiv = document.getElementById('eq-modal-inputs');
+      inputsDiv.innerHTML = (eq.inputs || []).map(inp => `
+        <div class="eq-input-group">
+          <label for="eq-in-${inp.key}">${inp.label}${inp.unit ? ` (${inp.unit})` : ''}</label>
+          <input type="number" step="any" id="eq-in-${inp.key}" required placeholder="${inp.placeholder || ''}" />
+        </div>
+      `).join('');
+
+      const resBox = document.getElementById('eq-modal-result');
+      resBox.classList.add('hidden');
+      resBox.textContent = '';
+
+      document.getElementById('eq-modal').classList.remove('hidden');
+    }
+
+    function closeEquationModal() {
+      document.getElementById('eq-modal').classList.add('hidden');
+      state.activeEquation = null;
     }
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ['daily', 'schedule', 'calendar'].forEach(t => {
+      ['daily', 'schedule', 'equations'].forEach(t => {
         document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
       });
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
       });
       if (tabName === 'schedule') renderFullSchedule();
-      if (tabName === 'calendar') renderCalendar();
+      if (tabName === 'equations') renderEquations();
     }
 
     function updateClock() {
@@ -844,21 +1108,35 @@
       });
     });
 
-    document.getElementById('cal-prev').addEventListener('click', () => {
-      state.calendarMonth--;
-      if (state.calendarMonth < 0) { state.calendarMonth = 11; state.calendarYear--; }
-      renderCalendar();
+    document.querySelectorAll('.eq-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeEqCat = btn.getAttribute('data-eq-cat');
+        const firstSec = Object.keys(EQUATIONS_DATA[state.activeEqCat])[0];
+        state.activeEqSection = firstSec;
+        renderEquations();
+      });
     });
-    document.getElementById('cal-next').addEventListener('click', () => {
-      state.calendarMonth++;
-      if (state.calendarMonth > 11) { state.calendarMonth = 0; state.calendarYear++; }
-      renderCalendar();
+
+    document.getElementById('eq-modal-close').addEventListener('click', closeEquationModal);
+    document.getElementById('eq-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'eq-modal') closeEquationModal();
     });
-    document.getElementById('cal-today').addEventListener('click', () => {
-      const now = new Date();
-      state.calendarMonth = now.getMonth();
-      state.calendarYear = now.getFullYear();
-      renderCalendar();
+    document.getElementById('eq-calc-reset').addEventListener('click', () => {
+      document.getElementById('eq-calc-form').reset();
+      document.getElementById('eq-modal-result').classList.add('hidden');
+    });
+    document.getElementById('eq-calc-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const eq = state.activeEquation;
+      if (!eq || typeof eq.compute !== 'function') return;
+      const vals = {};
+      (eq.inputs || []).forEach(inp => {
+        vals[inp.key] = parseFloat(document.getElementById(`eq-in-${inp.key}`).value);
+      });
+      const out = eq.compute(vals);
+      const resBox = document.getElementById('eq-modal-result');
+      resBox.innerHTML = out;
+      resBox.classList.remove('hidden');
     });
 
 
